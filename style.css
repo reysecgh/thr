@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #b0ffb0 0%, #13e441 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Halaman Game */
+.game-page {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 30px 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+    animation: slideIn 0.5s ease;
+}
+
+/* Halaman QR */
+.qr-page {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    text-align: center;
+    animation: slideIn 0.5s ease;
+    display: none;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 2em;
+    color: #4a2b5e;
+    margin-bottom: 5px;
+    font-weight: 800;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 1em;
+}
+
+/* Stats Container */
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.timer-box {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 15px 20px;
+    border-radius: 20px;
+    flex: 1;
+}
+
+.timer {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+}
+
+.timer-label {
+    font-size: 0.8em;
+    color: white;
+    opacity: 0.9;
+}
+
+.score-box {
+    background: #f0f0f0;
+    padding: 15px 20px;
+    border-radius: 20px;
+    flex: 1;
+}
+
+.score {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: #4a2b5e;
+    line-height: 1;
+}
+
+.score-label {
+    font-size: 0.8em;
+    color: #666;
+}
+
+/* Game Area */
+.game-area {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    margin: 20px 0;
+    border: 3px dashed #4a2b5e;
+    overflow: hidden;
+}
+
+/* Ketupat */
+.ketupat {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.ketupat.active {
+    animation: float 1s ease-in-out infinite;
+}
+
+.ketupat.punched {
+    animation: punch 0.3s ease !important;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+    50% {
+        transform: translate(-50%, -50%) translateY(-15px);
+    }
+}
+
+@keyframes punch {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.ketupat-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.ketupat-body {
+    width: 100%;
+    height: 100%;
+    background: #3CB371;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    position: absolute;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.ketupat-body::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    background: #98FB98;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.ketupat-face {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    z-index: 2;
+}
+
+/* Progress Bar */
+.progress-container {
+    margin: 20px 0;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* Buttons */
+.button-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4167e6 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* Game Rules */
+.game-rules {
+    margin-top: 20px;
+    color: #666;
+    font-size: 0.9em;
+    background: rgba(255,255,255,0.8);
+    padding: 15px;
+    border-radius: 50px;
+    text-align: left;
+}
+
+.game-rules p {
+    margin: 5px 0;
+}
+
+/* QR Page Styling */
+.success-animation {
+    margin-bottom: 20px;
+}
+
+.checkmark {
+    width: 80px;
+    height: 80px;
+    background: #00b09b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    color: white;
+    font-size: 50px;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.qr-title {
+    font-size: 2em;
+    color: #4a2b5e;
+    margin: 20px 0;
+}
+
+.qr-subtitle {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.saldo-amount {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: #00b09b;
+    margin: 20px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.qr-code-container {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 20px;
+    display: inline-block;
+    margin: 20px 0;
+    border: 5px solid #4a2b5e;
+}
+
+.qr-image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+.qr-note {
+    margin-top: 10px;
+    color: #666;
+    font-size: 0.8em;
+    font-style: italic;
+}
+
+.bank-info {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 20px 0;
+    font-size: 1em;
+}
+
+.scan-text {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.qr-instruction {
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    text-align: left;
+    font-size: 0.9em;
+    color: #856404;
+}
+
+.qr-instruction p {
+    margin: 5px 0;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .game-area {
+        height: 250px;
+    }
+    
+    .ketupat {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .timer {
+        font-size: 2em;
+    }
+    
+    .score {
+        font-size: 2em;
+    }
+    
+    .qr-image {
+        width: 200px;
+        height: 200px;
+    }
+}

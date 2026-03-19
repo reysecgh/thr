@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Pukul Ketupat - Tebus Lebaran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Halaman Game -->
+    <div class="game-page" id="gamePage">
+        <div class="header">
+            <h1>🥟 PUKUL KETUPAT 🥟</h1>
+            <div class="subtitle">Lebaran Seru Dapat Saldo!</div>
+        </div>
+        
+        <div class="stats-container">
+            <div class="timer-box">
+                <div class="timer" id="timer">8.0</div>
+                <div class="timer-label">DETIK</div>
+            </div>
+            
+            <div class="score-box">
+                <div class="score" id="score">0</div>
+                <div class="score-label">/ 8</div>
+            </div>
+        </div>
+
+        <div class="game-area" id="gameArea">
+            <!-- Ketupat akan muncul di sini -->
+            <div class="ketupat" id="ketupat">
+                <div class="ketupat-inner">
+                    <div class="ketupat-body"></div>
+                    <div class="ketupat-face">🥟</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button class="btn btn-primary" id="startBtn">MULAI GAME</button>
+            <button class="btn btn-secondary" id="resetBtn">RESET</button>
+        </div>
+        
+        <div class="game-rules">
+            <p>✨ MUDAH! Pukul Ketupat <strong>8x</strong> dalam <strong>8 Detik</strong> ✨</p>
+            <p>🔹 Ketupat pindah LAMBAT (1.5 detik)</p>
+            <p>🔹 Kalau meleset, ketupat DIAM</p>
+        </div>
+    </div>
+
+    <!-- Halaman QR -->
+    <div class="qr-page" id="qrPage">
+        <div class="qr-content">
+            <div class="success-animation">
+                <div class="checkmark">✓</div>
+            </div>
+            
+            <h1 class="qr-title">SELAMAT!</h1>
+            <div class="qr-subtitle">Kamu Berhasil Memukul 8 Ketupat! 🎉</div>
+            
+            <div class="saldo-amount">adalah pokonya</div>
+            
+            <!-- QR CODE - GANTI DENGAN FILE JPG KAMU -->
+            <div class="qr-code-container">
+                <img src="qrcode.jpg" alt="Scan QR Code" class="qr-image" id="qrImage">
+                <p class="qr-note">↑ SCAN QR SAKTI ↑</p>
+            </div>
+            
+            <div class="bank-info">
+                <p>🏦 THR mini mini an</p>
+               
+            </div>
+            
+            <div>
+                <p class="scan-text">Scan QR Code untuk mencairkan saldo</p>
+                <button class="btn btn-primary" onclick="location.reload()">MAIN LAGI</button>
+            </div>
+            
+            <!-- INSTRUKSI GANTI QR CODE -->
+            <div class="qr-instruction">
+                <p>🌾</p> <strong></strong>21/3/2026</p>
+                <p>selamat hari lebaran kids😜</p>
+                <p>minal aidin walfaidin</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
